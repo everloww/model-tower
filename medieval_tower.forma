@@ -1,0 +1,20 @@
+units("m")
+
+plinth = cyl(3.0, 1.6, 64) | align_z0(0)
+shaft = cyl(2.1, 12.0, 64) | align_z0(1.5)
+corbel = cone(2.5, 3.0, 0.9) | align_z0(13.4)
+deck = cyl(3.0, 0.5, 64) | align_z0(14.2)
+parapet = cyl(3.0, 1.8, 64) | align_z0(14.6)
+bore = cyl(2.35, 2.6, 64) | align_z0(14.4)
+ring = parapet | cut(bore)
+
+n1 = box(1.5, 3.6, 2.8) | rot(0, 0, -45) | move(1.838, 1.838, 15.6)
+n2 = box(1.5, 3.6, 2.8) | rot(0, 0, 45) | move(-1.838, 1.838, 15.6)
+n3 = box(1.5, 3.6, 2.8) | rot(0, 0, 135) | move(-1.838, -1.838, 15.6)
+n4 = box(1.5, 3.6, 2.8) | rot(0, 0, 225) | move(1.838, -1.838, 15.6)
+
+crenel = ring | cut(n1) | cut(n2) | cut(n3) | cut(n4)
+
+roof = cone(2.3, 0.12, 4.6) | on(deck) | move(0, 0, -0.25)
+
+tower = plinth | add(shaft) | add(corbel) | add(deck) | add(crenel) | add(roof)
